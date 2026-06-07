@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三亚酒店民宿 - Sanya Hotel</title>
+<meta name="description" content="三亚酒店民宿 - 坐拥亚龙湾一线海景，融合自然与奢华的度假体验">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* === Tokens === */
+:root {
+  --color-white: #fff;
+  --color-bg: #faf9f7;
+  --color-surface: #fff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #6b6b6b;
+  --color-accent: #b8915c;
+  --color-accent-light: #d4b483;
+  --color-accent-dark: #9a7644;
+  --color-border: #e8e3dc;
+  --color-overlay: rgba(0,0,0,.45);
+  --color-footer-bg: #1a1a1a;
+  --color-footer-text: #b0b0b0;
+
+  --font-serif: 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --space-xs: .5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 6rem;
+  --space-2xl: 10rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+  --duration-slow: 600ms;
+}
+
+/* === Reset === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-md); }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .75rem 2rem; border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-weight: 600; font-size: .95rem;
+  border: none; cursor: pointer; transition: all .3s var(--ease-out-expo);
+}
+.btn-primary { background: var(--color-accent); color: var(--color-white); }
+.btn-primary:hover { background: var(--color-accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,145,92,.3); }
+.btn-outline { background: transparent; color: var(--color-white); border: 2px solid var(--color-white); }
+.btn-outline:hover { background: var(--color-white); color: var(--color-text); }
+.section-title {
+  font-family: var(--font-serif); font-size: 2.25rem; font-weight: 700;
+  text-align: center; margin-bottom: var(--space-sm);
+}
+.section-subtitle {
+  text-align: center; color: var(--color-text-muted);
+  font-size: 1.05rem; max-width: 600px; margin: 0 auto var(--space-xl);
+}
+.section-divider {
+  width: 60px; height: 3px; background: var(--color-accent);
+  margin: var(--space-sm) auto var(--space-lg);
+}
+
+/* === Header / Hero === */
+.hero {
+  position: relative; height: 100vh; min-height: 640px;
+  display: flex; flex-direction: column;
+  background: linear-gradient(135deg, #0d1b2a 0%, #1b3a4b 50%, #2d5a6d 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(184,145,92,.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(255,255,255,.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1600&q=80') center/cover no-repeat;
+  opacity: .4;
+}
+
+/* Top bar */
+.top-bar {
+  position: relative; z-index: 10;
+  background: rgba(0,0,0,.3); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.top-bar-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .4rem var(--space-md); max-width: 1200px; margin: 0 auto;
+  font-size: .85rem; color: rgba(255,255,255,.8);
+}
+.top-bar-contact { display: flex; gap: var(--space-md); }
+.top-bar-contact span { display: flex; align-items: center; gap: .35rem; }
+
+/* Nav */
+.nav-main { position: relative; z-index: 10; padding: 1rem 0; }
+.nav-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--space-md);
+}
+.nav-logo {
+  font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700;
+  color: var(--color-white); letter-spacing: .02em;
+}
+.nav-logo small { font-size: .7rem; font-family: var(--font-sans); font-weight: 300; display: block; opacity: .7; letter-spacing: .15em; }
+.nav-links { display: flex; gap: var(--space-md); align-items: center; }
+.nav-links a {
+  color: rgba(255,255,255,.85); font-size: .9rem; font-weight: 500;
+  transition: color .3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--color-accent); transition: width .3s var(--ease-out-expo);
+}
+.nav-links a:hover { color: var(--color-white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; gap: var(--space-sm); align-items: center; }
+.nav-cart {
+  position: relative; color: var(--color-white);
+  font-size: 1.2rem; cursor: pointer;
+}
+.nav-cart .badge {
+  position: absolute; top: -6px; right: -8px;
+  background: var(--color-accent); color: #fff; font-size: .65rem;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+.nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: var(--color-white); border-radius: 2px; transition: .3s; }
+
+/* Hero content */
+.hero-content {
+  position: relative; z-index: 5;
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  padding: var(--space-md);
+}
+.hero-welcome {
+  font-family: var(--font-serif); font-size: 1.1rem;
+  color: var(--color-accent-light); letter-spacing: .2em;
+  text-transform: uppercase; margin-bottom: var(--space-sm);
+}
+.hero-divider { width: 80px; height: 1px; background: var(--color-accent); margin: var(--space-sm) auto; }
+.hero-title {
+  font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700; color: var(--color-white); line-height: 1.15;
+  margin-bottom: var(--space-sm);
+}
+.hero-desc {
+  font-size: 1.1rem; color: rgba(255,255,255,.75);
+  max-width: 540px; margin-bottom: var(--space-lg);
+  font-weight: 300; letter-spacing: .02em;
+}
+
+/* === Search Bar === */
+.search-bar-wrap {
+  position: relative; z-index: 15;
+  margin-top: -3rem; padding: 0 var(--space-md);
+}
+.search-bar {
+  max-width: 1100px; margin: 0 auto;
+  background: var(--color-white); border-radius: var(--radius-md);
+  box-shadow: 0 16px 48px rgba(0,0,0,.15);
+  padding: 1.5rem; display: grid;
+  grid-template-columns: 1.5fr 1.5fr 2fr 1fr 1fr;
+  gap: var(--space-sm); align-items: end;
+}
+.search-group { display: flex; flex-direction: column; gap: .35rem; }
+.search-group label {
+  font-size: .75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--color-text-muted);
+}
+.search-group select,
+.search-group input {
+  width: 100%; padding: .7rem .85rem; border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); font-size: .9rem;
+  background: var(--color-bg); transition: border .3s;
+  font-family: var(--font-sans);
+}
+.search-group select:focus,
+.search-group input:focus { outline: none; border-color: var(--color-accent); }
+.search-btn {
+  padding: .7rem 1.5rem; border-radius: var(--radius-sm);
+  background: var(--color-accent); color: var(--color-white);
+  border: none; font-weight: 600; cursor: pointer;
+  font-size: .95rem; transition: all .3s var(--ease-out-expo);
+  height: 44px; white-space: nowrap;
+}
+.search-btn:hover { background: var(--color-accent-dark); }
+
+/* === About Section === */
+.about-section { padding: var(--space-2xl) 0; background: var(--color-white); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl);
+  align-items: center;
+}
+.about-image {
+  border-radius: var(--radius-md); overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,.08);
+  aspect-ratio: 4/3; background: #e8e3dc;
+  position: relative;
+}
+.about-image img { width: 100%; height: 100%; object-fit: cover; }
+.about-image::after {
+  content: ''; position: absolute; inset: 0;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-md); pointer-events: none;
+}
+.about-text h3 {
+  font-family: var(--font-serif); font-size: 1.8rem;
+  margin-bottom: var(--space-sm); line-height: 1.3;
+}
+.about-text p { color: var(--color-text-muted); line-height: 1.8; margin-bottom: var(--space-md); }
+
+/* === Features / Amenities === */
+.features-section {
+  padding: var(--space-2xl) 0;
+  background: linear-gradient(135deg, #faf9f7 0%, #f0ede8 100%);
+}
+.features-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md);
+}
+.feature-card {
+  background: var(--color-white); padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-md); text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,.04);
+  transition: all .4s var(--ease-out-expo);
+}
+.feature-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+.feature-icon {
+  font-size: 2.5rem; margin-bottom: var(--space-sm); display: block;
+}
+.feature-card h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: .35rem; }
+.feature-card p { font-size: .85rem; color: var(--color-text-muted); }
+
+/* === Interior Gallery === */
+.interior-section { padding: var(--space-2xl) 0; background: var(--color-white); }
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm);
+}
+.gallery-item {
+  border-radius: var(--radius-sm); overflow: hidden;
+  aspect-ratio: 4/3; position: relative; cursor: pointer;
+  background: #ddd8d0;
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out-expo); }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item:first-child { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; }
+
+/* === Rooms Section === */
+.rooms-section { padding: var(--space-2xl) 0; background: var(--color-bg); }
+.rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.room-card {
+  background: var(--color-white); border-radius: var(--radius-md);
+  overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.05);
+  transition: all .4s var(--ease-out-expo);
+}
+.room-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,.1); }
+.room-image {
+  aspect-ratio: 4/3; background: #ddd8d0; overflow: hidden;
+}
+.room-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out-expo); }
+.room-card:hover .room-image img { transform: scale(1.05); }
+.room-info { padding: var(--space-md); }
+.room-name { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; margin-bottom: .25rem; }
+.room-desc { font-size: .85rem; color: var(--color-text-muted); margin-bottom: var(--space-sm); line-height: 1.5; }
+.room-price-row { display: flex; justify-content: space-between; align-items: center; }
+.room-price { font-size: 1.3rem; font-weight: 700; color: var(--color-accent); }
+.room-price small { font-size: .7rem; font-weight: 400; color: var(--color-text-muted); }
+.room-book-btn {
+  padding: .5rem 1.2rem; border-radius: var(--radius-sm);
+  background: var(--color-accent); color: var(--color-white);
+  border: none; font-weight: 600; font-size: .8rem; cursor: pointer;
+  transition: background .3s;
+}
+.room-book-btn:hover { background: var(--color-accent-dark); }
+
+/* === Testimonials === */
+.testimonials-section {
+  padding: var(--space-2xl) 0;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: var(--color-white);
+}
+.testimonials-section .section-title { color: var(--color-white); }
+.testimonials-section .section-subtitle { color: rgba(255,255,255,.6); }
+.testimonials-section .section-divider { background: var(--color-accent); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.testimonial-card {
+  background: rgba(255,255,255,.06); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.08);
+  padding: var(--space-md); border-radius: var(--radius-md);
+}
+.testimonial-stars { color: var(--color-accent-light); margin-bottom: var(--space-sm); font-size: .9rem; }
+.testimonial-text {
+  font-size: .9rem; line-height: 1.7; color: rgba(255,255,255,.8);
+  margin-bottom: var(--space-md); font-style: italic;
+}
+.testimonial-author { display: flex; align-items: center; gap: var(--space-sm); }
+.testimonial-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--color-accent); display: flex;
+  align-items: center; justify-content: center;
+  font-weight: 700; font-size: .9rem;
+}
+.testimonial-name { font-weight: 600; font-size: .9rem; }
+.testimonial-date { font-size: .75rem; color: rgba(255,255,255,.5); }
+
+/* === Newsletter === */
+.newsletter-section {
+  padding: var(--space-xl) 0;
+  background: var(--color-accent); color: var(--color-white);
+  text-align: center;
+}
+.newsletter-section h3 { font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: var(--space-sm); }
+.newsletter-section p { opacity: .85; margin-bottom: var(--space-md); }
+.newsletter-form {
+  display: flex; max-width: 480px; margin: 0 auto; gap: var(--space-xs);
+}
+.newsletter-form input {
+  flex: 1; padding: .8rem 1rem; border: none; border-radius: var(--radius-sm);
+  font-size: .9rem; font-family: var(--font-sans);
+}
+.newsletter-form input:focus { outline: none; }
+.newsletter-form button {
+  padding: .8rem 1.5rem; border: 2px solid var(--color-white);
+  border-radius: var(--radius-sm); background: transparent;
+  color: var(--color-white); font-weight: 600; cursor: pointer;
+  transition: all .3s;
+}
+.newsletter-form button:hover { background: var(--color-white); color: var(--color-accent); }
+
+/* === Footer === */
+footer {
+  background: var(--color-footer-bg); color: var(--color-footer-text);
+  padding: var(--space-xl) 0 var(--space-lg);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-xl);
+}
+.footer-brand h4 { font-family: var(--font-serif); color: var(--color-white); font-size: 1.3rem; margin-bottom: var(--space-sm); }
+.footer-brand p { font-size: .85rem; line-height: 1.7; }
+.footer-col h5 { color: var(--color-white); font-size: .9rem; font-weight: 600; margin-bottom: var(--space-md); text-transform: uppercase; letter-spacing: .08em; }
+.footer-col ul li { margin-bottom: .5rem; }
+.footer-col ul li a { font-size: .85rem; transition: color .3s; }
+.footer-col ul li a:hover { color: var(--color-accent-light); }
+.footer-social { display: flex; gap: var(--space-sm); margin-top: var(--space-md); }
+.footer-social a {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.08); display: flex;
+  align-items: center; justify-content: center;
+  font-size: .9rem; transition: background .3s;
+}
+.footer-social a:hover { background: var(--color-accent); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  margin-top: var(--space-xl); padding-top: var(--space-md);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .8rem;
+}
+.footer-payments { display: flex; gap: var(--space-sm); font-size: 1.5rem; }
+
+/* === Mobile === */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .search-bar { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:first-child { grid-column: auto; grid-row: auto; }
+  .rooms-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  .footer-bottom { flex-direction: column; gap: var(--space-sm); text-align: center; }
+}
+@media (max-width: 480px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .top-bar-contact { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-contact">
+        <span>📞 0898-8888-6666</span>
+        <span>✉️ stay@haiyun-sanya.com</span>
+        <span>📍 三亚·亚龙湾国家旅游度假区</span>
+      </div>
+      <div style="display:flex;gap:.75rem;font-size:.8rem;">
+        <a href="#" style="color:rgba(255,255,255,.7)">中文</a>
+        <a href="#" style="color:rgba(255,255,255,.7)">EN</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav-main">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        三亚酒店民宿<small>Sanya Hotel</small>
+      </div>
+      <div class="nav-links">
+        <a href="#home">首页</a>
+        <a href="#about">关于我们</a>
+        <a href="#interior">酒店环境</a>
+        <a href="#amenities">设施服务</a>
+        <a href="#rooms">客房</a>
+        <a href="#testimonials">住客评价</a>
+        <a href="#contact">联系我们</a>
+        <span style="color:rgba(255,255,255,.2)">|</span>
+        <a href="#" style="color:var(--color-accent-light);font-weight:600;">登录</a>
+        <div class="nav-cart">
+          🛒 <span class="badge">0</span>
+        </div>
+      </div>
+      <button class="nav-toggle" onclick="this.classList.toggle('active');document.querySelector('.nav-links').style.display=document.querySelector('.nav-links').style.display==='flex'?'none':'flex'" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Text -->
+  <div class="hero-content">
+    <p class="hero-welcome">✦ 欢迎下榻</p>
+    <div class="hero-divider"></div>
+    <h1 class="hero-title">三亚酒店民宿</h1>
+    <p class="hero-desc">坐拥亚龙湾一线海景，将热带风情与奢华体验完美融合，为您打造难忘的滨海假期</p>
+    <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;">
+      <a href="#rooms" class="btn btn-primary">立即预订</a>
+      <a href="#about" class="btn btn-outline">了解更多</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Search Bar ==================== -->
+<div class="search-bar-wrap">
+  <div class="search-bar">
+    <div class="search-group">
+      <label>入住日期</label>
+      <input type="date" value="2026-06-15">
+    </div>
+    <div class="search-group">
+      <label>退房日期</label>
+      <input type="date" value="2026-06-18">
+    </div>
+    <div class="search-group">
+      <label>房型</label>
+      <select>
+        <option>全部房型</option>
+        <option>园景大床房</option>
+        <option>海景双床房</option>
+        <option>豪华海景套房</option>
+        <option>行政海景套房</option>
+        <option>总统套房</option>
+      </select>
+    </div>
+    <div class="search-group">
+      <label>入住人数</label>
+      <select>
+        <option>1 位成人</option>
+        <option selected>2 位成人</option>
+        <option>2 成人 + 1 儿童</option>
+        <option>3 位成人</option>
+        <option>4 位成人</option>
+      </select>
+    </div>
+    <button class="search-btn">🔍 搜索客房</button>
+  </div>
+</div>
+
+<!-- ==================== About ==================== -->
+<section class="about-section" id="about">
+  <div class="container">
+    <p class="section-title">关于我们</p>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80" alt="三亚酒店民宿航拍" loading="lazy">
+      </div>
+      <div class="about-text">
+        <h3>亚龙湾畔 · 热带奢享</h3>
+        <p>
+          三亚酒店民宿坐落于亚龙湾国家旅游度假区核心位置，坐拥绵延2公里的纯净沙滩。
+          酒店由国际知名设计事务所操刀，将海南黎苗文化元素与现代建筑美学完美融合。
+        </p>
+        <p>
+          酒店拥有 328 间全海景客房及套房，3 间特色餐厅与酒吧，1,500 平米的无边际泳池，
+          以及 1,200 平米的宴会空间。无论是浪漫蜜月、家庭度假还是商务会议，
+          三亚酒店民宿都以细致入微的服务为您打造难忘的体验。
+        </p>
+        <a href="#rooms" class="btn btn-primary">探索更多</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Amenities ==================== -->
+<section class="features-section" id="amenities">
+  <div class="container">
+    <p class="section-title">设施服务</p>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">从舌尖到身心，每一刻都值得回味</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🏊</span>
+        <h4>无边际泳池</h4>
+        <p>1,500 平米直面大海的无边际泳池，日落时分尤美</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🍽️</span>
+        <h4>特色餐饮</h4>
+        <p>3 间餐厅呈现粤菜、海鲜自助与环球美馔</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💆</span>
+        <h4>水疗中心</h4>
+        <p>融合热带植物精华的理疗，焕活身心</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏋️</span>
+        <h4>健身中心</h4>
+        <p>24 小时开放的海景健身房，配备最新力健器材</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">👶</span>
+        <h4>儿童乐园</h4>
+        <p>200 平米的室内外儿童活动区，亲子出游无忧</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎎</span>
+        <h4>宴会会议</h4>
+        <p>1,200 平米宴会厅，可承接 800 人会议或婚宴</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚗</span>
+        <h4>免费接驳</h4>
+        <p>每日多班次往返凤凰机场与免税店</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌴</span>
+        <h4>热带园林</h4>
+        <p>3 万平米的热带植物园，漫步其中宛如秘境</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Interior Gallery ==================== -->
+<section class="interior-section" id="interior">
+  <div class="container">
+    <p class="section-title">酒店环境</p>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">每一帧都是风景</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80" alt="酒店外观" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1568084680786-a84f91d1153c?w=600&q=80" alt="大堂" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80" alt="泳池" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1590490359683-658d3d23f972?w=600&q=80" alt="餐厅" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=600&q=80" alt="spa" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600&q=80" alt="园林" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="海景" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Rooms ==================== -->
+<section class="rooms-section" id="rooms">
+  <div class="container">
+    <p class="section-title">客房与套房</p>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">五种房型，满足不同度假需求</p>
+    <div class="rooms-grid">
+      <div class="room-card">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1590490359683-658d3d23f972?w=600&q=80" alt="园景大床房" loading="lazy">
+        </div>
+        <div class="room-info">
+          <div class="room-name">园景大床房</div>
+          <div class="room-desc">45㎡ · 1.8m 大床 · 热带园林景观 · 独立阳台</div>
+          <div class="room-price-row">
+            <div class="room-price">¥688 <small>/晚</small></div>
+            <button class="room-book-btn">立即预订</button>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600&q=80" alt="海景双床房" loading="lazy">
+        </div>
+        <div class="room-info">
+          <div class="room-name">海景双床房</div>
+          <div class="room-desc">50㎡ · 2 张 1.35m 床 · 正对海景 · 浴缸</div>
+          <div class="room-price-row">
+            <div class="room-price">¥888 <small>/晚</small></div>
+            <button class="room-book-btn">立即预订</button>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1587985064135-0366536eab42?w=600&q=80" alt="豪华海景套房" loading="lazy">
+        </div>
+        <div class="room-info">
+          <div class="room-name">豪华海景套房</div>
+          <div class="room-desc">70㎡ · 1.8m 大床 · 180° 海景 · 客厅+卧室分区</div>
+          <div class="room-price-row">
+            <div class="room-price">¥1,388 <small>/晚</small></div>
+            <button class="room-book-btn">立即预订</button>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="行政海景套房" loading="lazy">
+        </div>
+        <div class="room-info">
+          <div class="room-name">行政海景套房</div>
+          <div class="room-desc">90㎡ · 1.8m 大床 · 270° 海景 · 行政酒廊礼遇</div>
+          <div class="room-price-row">
+            <div class="room-price">¥2,188 <small>/晚</small></div>
+            <button class="room-book-btn">立即预订</button>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600&q=80" alt="总统套房" loading="lazy">
+        </div>
+        <div class="room-info">
+          <div class="room-name">总统套房</div>
+          <div class="room-desc">200㎡ · 双卧室 · 全景海景露台 · 私人管家服务</div>
+          <div class="room-price-row">
+            <div class="room-price">¥6,888 <small>/晚</small></div>
+            <button class="room-book-btn">立即预订</button>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt="家庭联通房" loading="lazy">
+        </div>
+        <div class="room-info">
+          <div class="room-name">家庭联通房</div>
+          <div class="room-desc">100㎡ · 2 室联通 · 适合 4-6 人家庭 · 儿童专属备品</div>
+          <div class="room-price-row">
+            <div class="room-price">¥1,688 <small>/晚</small></div>
+            <button class="room-book-btn">立即预订</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Testimonials ==================== -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <p class="section-title">住客评价</p>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">来自真实住客的好评</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"海景房的视野太震撼了，早上醒来就是一片蔚蓝。酒店的服务非常贴心，提前帮我们安排了蜜月布置，老婆很感动。"</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">张</div>
+          <div>
+            <div class="testimonial-name">张先生</div>
+            <div class="testimonial-date">蜜月旅行 · 2026年5月</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"带父母和孩子来的，家庭联通房非常方便。儿童乐园的托管服务让我们能有二人世界的时间。海鲜自助晚餐品种丰富，老人孩子都满意。"</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">李</div>
+          <div>
+            <div class="testimonial-name">李女士</div>
+            <div class="testimonial-date">家庭度假 · 2026年4月</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"无边际泳池真的是绝了，日落时分游着泳看着晚霞，感觉人生值得。酒店的 Spa 也很专业，强烈推荐椰子精油理疗。"</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">王</div>
+          <div>
+            <div class="testimonial-name">王先生</div>
+            <div class="testimonial-date">休闲度假 · 2026年3月</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Newsletter ==================== -->
+<section class="newsletter-section">
+  <h3>订阅优惠资讯</h3>
+  <p>第一时间获取我们的限时优惠、套餐活动与三亚旅行攻略</p>
+  <form class="newsletter-form" onsubmit="event.preventDefault();alert('感谢订阅！我们会定期推送三亚旅行优惠资讯。')">
+    <input type="email" placeholder="输入您的邮箱地址" required>
+    <button type="submit">订阅</button>
+  </form>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>三亚酒店民宿</h4>
+        <p>海南省三亚市亚龙湾国家旅游度假区<br>
+        邮编：572016<br>
+        <br>
+        📞 0898-8888-6666<br>
+        📧 stay@haiyun-sanya.com</p>
+        <div class="footer-social">
+          <a href="#" title="微信">💬</a>
+          <a href="#" title="微博">📱</a>
+          <a href="#" title="小红书">📕</a>
+          <a href="#" title="抖音">🎵</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>快捷链接</h5>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#rooms">客房预订</a></li>
+          <li><a href="#amenities">设施服务</a></li>
+          <li><a href="#">餐饮美食</a></li>
+          <li><a href="#">婚礼与宴会</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>旅行指南</h5>
+        <ul>
+          <li><a href="#">三亚旅游攻略</a></li>
+          <li><a href="#">免税购物指南</a></li>
+          <li><a href="#">交通接驳</a></li>
+          <li><a href="#">周边景点</a></li>
+          <li><a href="#">常见问题</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>政策条款</h5>
+        <ul>
+          <li><a href="#">隐私政策</a></li>
+          <li><a href="#">预订条款</a></li>
+          <li><a href="#">取消政策</a></li>
+          <li><a href="#">网站地图</a></li>
+          <li><a href="#">加入我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 三亚酒店民宿 Sanya Hotel. All rights reserved.</span>
+      <div class="footer-payments">
+        <span>💳</span> <span>微信支付</span> <span>支付宝</span> <span>Visa</span> <span>Mastercard</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// 预订按钮的交互 demo
+document.querySelectorAll('.room-book-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const room = this.closest('.room-card').querySelector('.room-name').textContent;
+    const price = this.closest('.room-price-row').querySelector('.room-price').textContent;
+    if (confirm(`已将「${room}」${price} 加入购物车 🛒\n\n（此为演示页面，完整预订功能需后端支持）`)) {
+      const badge = document.querySelector('.nav-cart .badge');
+      badge.textContent = parseInt(badge.textContent) + 1;
+    }
+  });
+});
+
+// 搜索按钮演示
+document.querySelector('.search-btn').addEventListener('click', function() {
+  const checkin = document.querySelector('.search-bar input[type="date"]:first-child').value;
+  const checkout = document.querySelectorAll('.search-bar input[type="date"]')[1].value;
+  alert(`🔍 搜索 ${checkin} 至 ${checkout} 的可预订客房…\n\n（此为演示页面，完整搜索功能需后端支持）`);
+});
+</script>
+</body>
+</html>
